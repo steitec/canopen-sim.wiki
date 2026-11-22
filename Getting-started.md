@@ -1,5 +1,5 @@
 From `pip install` to a drive you can see on the bus, in a few minutes. Tested with
-canopen-sim 0.1.0.
+canopen-sim 0.1.1.
 
 ## Install
 
@@ -7,7 +7,7 @@ Python 3.10 or newer:
 
 ```bash
 pip install canopen-sim
-canopen-sim --version        # canopen-sim 0.1.0
+canopen-sim --version        # canopen-sim 0.1.1
 canopen-sim list             # generic-drive, generic-encoder, generic-io
 ```
 
@@ -87,11 +87,15 @@ $ canopen-sim state
 node              id  profile           nmt_state        faults                  errors
 axis               3  generic-drive     pre_operational  over_temperature        0x4310
 io                 5  generic-io        pre_operational  -                       -
+$ canopen-sim state --node axis
+node              id  profile           nmt_state        faults                  errors
+axis               3  generic-drive     pre_operational  over_temperature        0x4310
 $ canopen-sim clear --node axis
 ```
 
-`state --json` gives the same as JSON. `--node` is needed as soon as a bench has more
-than one node. The control channel has no authentication and binds to 127.0.0.1 only;
+`state --json` gives the same as JSON. `inject` and `clear` need `--node` as soon as a
+bench has more than one node; for `state` it is optional and shows only that node (by
+name or ID; since 0.1.1). The control channel has no authentication and binds to 127.0.0.1 only;
 keep it that way. Which faults exist and what to do with them: [[Fault injection recipes]].
 
 ## Windows and macOS

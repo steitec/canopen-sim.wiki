@@ -1,7 +1,7 @@
 Real nodes and buses fail in a handful of typical ways. Each recipe below shows the
 failure, the canopen-sim fault that reproduces it, and a pytest test for the code that
 has to cope. They use the [canopen](https://pypi.org/project/canopen/) library as the
-master (tested with 2.4.1); all of them run as they are against canopen-sim 0.1.0, on
+master (tested with 2.4.1); all of them run as they are against canopen-sim 0.1.1, on
 the virtual bus, on any OS. Put the blocks into one file one after another.
 
 ```python
